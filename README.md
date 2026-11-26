@@ -6,8 +6,8 @@ The public demo is designed for people who like the Slytherin aesthetic and want
 
 ## What is included
 
-- Character sheet with house, optional MBTI label, rank, level, and XP.
-- Six skill attributes: Execution, Value Capture, Completion, Resource Management, Strategy, and Analysis.
+- Character sheet with primary/secondary house, optional MBTI label, rank, level, and XP.
+- Six skill attributes: Execution, Value Capture, Completion, Resource Management, Strategy, and Analysis. Strategy and Analysis are shown as support tools rather than endlessly farmed stats.
 - Quest creation with a concrete next action and a completion state.
 - Action ledger with transparent XP rules.
 - Local JSON export/import and a reset control.
