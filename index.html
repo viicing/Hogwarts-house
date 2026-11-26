@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110f">
+  <meta name="description" content="The Ambition Ledger — личная система прокачки для тех, кто превращает амбиции в реальные результаты. Квесты, навыки, опыт и собственная стратегия.">
+  <meta property="og:title" content="The Ambition Ledger — Slytherin Development System">
+  <meta property="og:description" content="Амбиция задаёт направление. Действия доказывают прогресс.">
+  <title>The Ambition Ledger — Slytherin Development System</title>
+  <style>
+    :root {
+      --bg: #07110f;
+      --bg-soft: #0b1713;
+      --panel: rgba(16, 31, 25, .88);
+      --panel-2: #12241c;
+      --panel-3: #172b22;
+      --line: rgba(194, 165, 105, .2);
+      --line-soft: rgba(216, 224, 211, .1);
+      --gold: #c7a66a;
+      --gold-bright: #e0c48a;
+      --gold-dim: #8f7548;
+      --green: #286b4f;
+      --green-bright: #61a77e;
+      --text: #e9e4d8;
+      --muted: #a6b0a5;
+      --faint: #748278;
+      --danger: #c77b70;
+      --shadow: 0 24px 70px rgba(0,0,0,.32);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 84% 4%, rgba(46, 104, 73, .22), transparent 34rem),
+        radial-gradient(ellipse at 4% 38%, rgba(93, 74, 39, .11), transparent 34rem),
+        linear-gradient(180deg, #07110f 0%, #0a1511 42%, #07100e 100%);
+      font-family: var(--sans);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .11;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+      z-index: -1;
+    }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1180px, calc(100% - 44px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid rgba(199,166,106,.13);
+      background: rgba(6, 15, 12, .88);
+      backdrop-filter: blur(18px);
+    }
+    .topbar-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 230px; }
+    .brand-mark {
+      width: 38px; height: 38px; border: 1px solid var(--gold-dim); border-radius: 50%;
+      display: grid; place-items: center; color: var(--gold-bright);
+      background: radial-gradient(circle, rgba(199,166,106,.13), transparent 70%);
+      font-family: var(--serif); font-size: 23px; line-height: 1;
+      box-shadow: inset 0 0 18px rgba(199,166,106,.08);
+    }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.18; }
+    .brand-copy strong { font-family: var(--serif); font-size: 14px; font-weight: 600; letter-spacing: .16em; }
+    .brand-copy span { color: var(--faint); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; margin-top: 4px; }
+    .nav { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: 12px; }
+    .nav a { transition: color .2s ease; }
+    .nav a:hover { color: var(--gold-bright); }
+    .nav .winter-link { color: var(--gold); display: inline-flex; align-items: center; gap: 7px; }
+    .soon { border: 1px solid rgba(199,166,106,.28); padding: 2px 6px; border-radius: 99px; font-size: 8px; letter-spacing: .13em; }
+    .menu-button { display: none; background: none; color: var(--gold); border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .25em; font-size: 10px; font-weight: 700; }
+    .hero { padding: 72px 0 56px; position: relative; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6vw, 76px);
+      line-height: .98; letter-spacing: -.035em; margin: 18px 0 22px; max-width: 720px;
+    }
+    .hero h1 em { color: var(--gold-bright); font-style: normal; }
+    .hero-lead { color: #b9c2b8; font-size: 15px; max-width: 560px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 44px; border-radius: 4px; padding: 0 18px;
+      border: 1px solid transparent; font-size: 11px; letter-spacing: .1em;
+      text-transform: uppercase; font-weight: 700; transition: .2s ease;
+    }
+    .button-primary { background: linear-gradient(135deg, #c7a66a, #a98750); color: #101710; box-shadow: 0 8px 24px rgba(156,120,58,.18); }
+    .button-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(156,120,58,.27); }
+    .button-secondary { border-color: rgba(199,166,106,.38); color: var(--gold-bright); background: rgba(199,166,106,.04); }
+    .button-secondary:hover { background: rgba(199,166,106,.11); border-color: var(--gold); }
+    .hero-note { display: flex; gap: 10px; align-items: center; color: var(--faint); font-size: 10px; margin-top: 22px; }
+    .hero-note .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green-bright); box-shadow: 0 0 12px var(--green-bright); }
+    .crest-wrap { min-height: 390px; display: grid; place-items: center; position: relative; }
+    .crest-halo { width: min(340px, 82%); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(199,166,106,.19); display: grid; place-items: center; position: relative; }
+    .crest-halo::before, .crest-halo::after { content: ""; position: absolute; border: 1px solid rgba(199,166,106,.12); border-radius: 50%; inset: 17px; }
+    .crest-halo::after { inset: -19px; border-style: dashed; opacity: .44; }
+    .crest {
+      width: 74%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 40%, #234d38, #0b1c15 70%);
+      border: 1px solid rgba(199,166,106,.48); box-shadow: 0 0 80px rgba(45,108,76,.2), inset 0 0 40px rgba(0,0,0,.35);
+      position: relative;
+    }
+    .crest svg { width: 74%; height: 74%; overflow: visible; }
+    .crest-caption { position: absolute; bottom: -31px; left: 0; right: 0; text-align: center; font-family: var(--serif); font-size: 10px; color: var(--gold); letter-spacing: .28em; text-transform: uppercase; }
+    .orbit-label { position: absolute; font-size: 9px; color: var(--faint); letter-spacing: .2em; text-transform: uppercase; }
+    .orbit-label.one { top: 9%; left: -2%; transform: rotate(-16deg); }
+    .orbit-label.two { right: -5%; bottom: 18%; transform: rotate(18deg); }
+    .hero-aside { position: absolute; right: 0; bottom: 18px; color: rgba(199,166,106,.35); font-family: var(--serif); font-size: 10px; letter-spacing: .28em; writing-mode: vertical-rl; }
+    .section { padding: 55px 0; border-top: 1px solid rgba(199,166,106,.1); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .section-heading h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3vw, 40px); margin: 8px 0 0; }
+    .section-heading p { margin: 0; max-width: 430px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+    .panel {
+      background: linear-gradient(145deg, rgba(20,39,30,.94), rgba(12,25,19,.92));
+      border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 7px;
+    }
+    .dashboard-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; }
+    .overview-card { padding: 26px; min-height: 218px; position: relative; overflow: hidden; }
+    .overview-card::after { content: "S"; font-family: var(--serif); position: absolute; right: 15px; bottom: -60px; font-size: 230px; color: rgba(199,166,106,.035); line-height: 1; pointer-events: none; }
+    .character-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; position: relative; z-index: 1; }
+    .character-label { color: var(--faint); text-transform: uppercase; letter-spacing: .18em; font-size: 9px; }
+    .character-name { font-family: var(--serif); font-size: 30px; margin: 7px 0 2px; }
+    .character-meta { color: var(--muted); font-size: 11px; }
+    .rank-seal { border: 1px solid rgba(199,166,106,.36); border-radius: 50%; width: 62px; height: 62px; display: grid; place-items: center; text-align: center; color: var(--gold-bright); font-family: var(--serif); font-size: 10px; line-height: 1.15; flex: 0 0 auto; }
+    .xp-summary { position: relative; z-index: 1; margin-top: 30px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .xp-value { font-family: var(--serif); font-size: 33px; color: var(--gold-bright); }
+    .xp-value small { font-family: var(--sans); font-size: 10px; color: var(--muted); letter-spacing: .12em; margin-left: 4px; }
+    .progress-track { height: 5px; background: rgba(255,255,255,.08); border-radius: 10px; overflow: hidden; margin-top: 13px; position: relative; z-index: 1; }
+    .progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--green-bright), var(--gold)); border-radius: inherit; transition: width .35s ease; }
+    .level-caption { display: flex; justify-content: space-between; font-size: 9px; color: var(--faint); margin-top: 8px; letter-spacing: .08em; }
+    .side-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mini-stat { border: 1px solid var(--line-soft); border-radius: 6px; padding: 20px; background: rgba(255,255,255,.018); display: flex; flex-direction: column; justify-content: space-between; min-height: 104px; }
+    .mini-stat span { color: var(--faint); font-size: 9px; text-transform: uppercase; letter-spacing: .16em; }
+    .mini-stat strong { font-family: var(--serif); font-size: 29px; font-weight: 400; color: var(--gold-bright); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .skill-card { padding: 19px; border: 1px solid var(--line-soft); border-radius: 6px; background: rgba(15,29,22,.74); min-height: 162px; }
+    .skill-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .skill-icon { width: 30px; height: 30px; border: 1px solid rgba(199,166,106,.24); display: grid; place-items: center; border-radius: 50%; color: var(--gold); font-family: var(--serif); font-size: 16px; }
+    .skill-level { color: var(--gold); font-size: 9px; letter-spacing: .12em; }
+    .skill-card h3 { font-family: var(--serif); font-weight: 400; font-size: 17px; margin: 15px 0 4px; }
+    .skill-card p { color: var(--muted); font-size: 10px; margin: 0; min-height: 31px; }
+    .skill-foot { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; color: var(--faint); font-size: 9px; }
+    .skill-bar { height: 3px; background: rgba(255,255,255,.08); border-radius: 8px; margin-top: 7px; overflow: hidden; }
+    .skill-bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--green-bright), var(--gold)); }
+    .skill-card.protected { border-color: rgba(199,166,106,.28); background: linear-gradient(145deg, rgba(35,53,39,.44), rgba(15,29,22,.74)); }
+    .skill-card.protected .skill-level { color: var(--green-bright); }
+    .workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+    .form-panel { padding: 24px; }
+    .panel-title { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .panel-title h3 { font-family: var(--serif); font-size: 23px; font-weight: 400; margin: 0; }
+    .panel-title span { color: var(--faint); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; color: var(--muted); font-size: 10px; letter-spacing: .08em; margin-bottom: 7px; }
+    .field input, .field textarea, .field select {
+      width: 100%; color: var(--text); background: rgba(4,13,9,.55);
+      border: 1px solid rgba(199,166,106,.19); border-radius: 4px; padding: 11px 12px;
+      outline: none; font-size: 12px; transition: border .2s ease;
+    }
+    .field textarea { resize: vertical; min-height: 78px; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--gold-dim); }
+    .field input::placeholder, .field textarea::placeholder { color: #718075; }
+    .field select option { background: #102019; color: var(--text); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-hint { color: var(--faint); font-size: 9px; margin-top: 6px; line-height: 1.5; }
+    .form-submit { width: 100%; margin-top: 3px; }
+    .quest-list { display: flex; flex-direction: column; gap: 10px; }
+    .quest-item { padding: 16px; border: 1px solid var(--line-soft); border-radius: 5px; background: rgba(4,13,9,.3); }
+    .quest-item.done { opacity: .55; }
+    .quest-item.done .quest-name { text-decoration: line-through; }
+    .quest-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .quest-tag { color: var(--gold); font-size: 8px; text-transform: uppercase; letter-spacing: .14em; }
+    .quest-name { font-family: var(--serif); font-size: 17px; margin: 7px 0 3px; }
+    .quest-next { color: var(--muted); font-size: 10px; margin: 0 0 12px; line-height: 1.55; }
+    .quest-actions { display: flex; align-items: center; gap: 8px; }
+    .tiny-button { background: transparent; border: 1px solid rgba(199,166,106,.25); color: var(--gold-bright); border-radius: 3px; font-size: 9px; padding: 7px 9px; }
+    .tiny-button:hover { background: rgba(199,166,106,.1); }
+    .tiny-button.danger { color: #d69a8e; border-color: rgba(199,123,112,.3); }
+    .empty-state { text-align: center; padding: 27px 15px; border: 1px dashed rgba(199,166,106,.22); border-radius: 5px; color: var(--faint); font-size: 11px; }
+    .ledger { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .ledger-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; border-bottom: 1px solid var(--line-soft); padding: 10px 0; }
+    .ledger-row:last-child { border-bottom: 0; }
+    .ledger-title { font-size: 11px; color: var(--text); }
+    .ledger-meta { display: block; color: var(--faint); font-size: 9px; margin-top: 3px; }
+    .ledger-xp { color: var(--green-bright); font-size: 11px; white-space: nowrap; }
+    .codex-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .codex-card { padding: 22px; border-top: 1px solid var(--gold-dim); background: linear-gradient(180deg, rgba(18,36,27,.68), rgba(11,22,17,.4)); }
+    .codex-card .number { color: var(--gold); font-family: var(--serif); font-size: 25px; }
+    .codex-card h3 { font-family: var(--serif); font-weight: 400; font-size: 18px; margin: 10px 0 7px; }
+    .codex-card p { color: var(--muted); font-size: 11px; margin: 0; line-height: 1.75; }
+    .callout { border-left: 2px solid var(--gold); padding: 12px 0 12px 18px; color: #c4cbbf; font-family: var(--serif); font-size: 18px; line-height: 1.5; margin-top: 25px; }
+    .privacy-note { display: flex; align-items: flex-start; gap: 12px; padding: 18px; border: 1px solid rgba(97,167,126,.24); background: rgba(30,83,55,.12); border-radius: 5px; color: var(--muted); font-size: 10px; line-height: 1.65; }
+    .privacy-note strong { color: var(--green-bright); }
+    .profile-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .file-label { display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(199,166,106,.25); color: var(--gold-bright); border-radius: 3px; font-size: 9px; padding: 8px 10px; cursor: pointer; }
+    .file-label input { display: none; }
+    .toast { position: fixed; right: 22px; bottom: 22px; z-index: 40; padding: 13px 17px; border: 1px solid var(--gold-dim); background: #14271d; color: var(--text); border-radius: 4px; font-size: 11px; box-shadow: var(--shadow); transform: translateY(18px); opacity: 0; pointer-events: none; transition: .22s ease; max-width: min(360px, calc(100% - 44px)); }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    footer { border-top: 1px solid rgba(199,166,106,.13); padding: 28px 0 40px; color: var(--faint); font-size: 9px; letter-spacing: .08em; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    .footer-brand { color: var(--gold); font-family: var(--serif); letter-spacing: .16em; }
+    .mobile-only { display: none; }
+    @media (max-width: 850px) {
+      .nav { gap: 14px; }
+      .hero-grid { gap: 20px; }
+      .crest-wrap { min-height: 310px; }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .codex-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 650px) {
+      .shell { width: min(100% - 30px, 560px); }
+      .topbar-inner { height: 66px; }
+      .brand { min-width: 0; }
+      .brand-copy strong { font-size: 11px; }
+      .brand-copy span { font-size: 8px; }
+      .menu-button { display: inline-flex; }
+      .nav { display: none; position: absolute; left: 0; right: 0; top: 66px; padding: 16px 22px 19px; flex-direction: column; align-items: flex-start; background: rgba(6,15,12,.98); border-bottom: 1px solid var(--line); }
+      .nav.open { display: flex; }
+      .hero { padding: 50px 0 38px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: clamp(42px, 13vw, 60px); }
+      .hero-lead { font-size: 13px; }
+      .crest-wrap { min-height: 255px; margin: 0 auto; width: 100%; max-width: 330px; }
+      .crest-halo { width: 245px; }
+      .hero-aside { display: none; }
+      .section { padding: 42px 0; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 12px; }
+      .overview-card { padding: 20px; }
+      .side-stats { gap: 8px; }
+      .mini-stat { min-height: 90px; padding: 14px; }
+      .skills-grid { gap: 9px; }
+      .skill-card { padding: 14px; min-height: 165px; }
+      .skill-card h3 { font-size: 15px; }
+      .workspace { grid-template-columns: 1fr; }
+      .form-panel { padding: 19px; }
+      .codex-grid { grid-template-columns: 1fr; }
+      .form-row { gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top" aria-label="The Ambition Ledger — наверх">
+        <span class="brand-mark">S</span>
+        <span class="brand-copy"><strong>THE AMBITION LEDGER</strong><span>House of deliberate progress</span></span>
+      </a>
+      <button class="menu-button" id="menuButton" aria-label="Открыть меню" aria-expanded="false">Меню</button>
+      <nav class="nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#hall">Главная</a>
+        <a href="#character">Персонаж</a>
+        <a href="#quests">Квесты</a>
+        <a href="#codex">Кодекс</a>
+        <a class="winter-link" href="#winter" id="winterLink">Зимняя гостиная <span class="soon">SOON</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hall">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow">Slytherin development system · Est. 2026</div>
+          <h1>Амбиция задаёт<br><em>направление.</em><br>Действия — доказательство.</h1>
+          <p class="hero-lead">Личная система прокачки для тех, кто предпочитает не просто мечтать о большем, а постепенно создавать возможности, ресурсы и собственные результаты. Без ежедневных серий, выдуманной продуктивности и штрафов за чужие решения.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#character">Создать персонажа <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#codex">Изучить правила</a>
+          </div>
+          <div class="hero-note"><span class="dot"></span><span>Локальное сохранение · Без аккаунта · Твой прогресс принадлежит тебе</span></div>
+        </div>
+        <div class="crest-wrap" aria-label="Оригинальная эмблема системы: стилизованная змея">
+          <span class="orbit-label one">Ambitio</span>
+          <span class="orbit-label two">Disciplina</span>
+          <div class="crest-halo">
+            <div class="crest">
+              <svg viewBox="0 0 240 240" role="img" aria-label="Стилизованная золотая змея">
+                <circle cx="120" cy="120" r="104" fill="none" stroke="#c7a66a" stroke-opacity=".55" stroke-width="1.2"/>
+                <circle cx="120" cy="120" r="91" fill="none" stroke="#c7a66a" stroke-opacity=".2" stroke-width="1" stroke-dasharray="2 7"/>
+                <path d="M72 160 C44 137 57 89 94 79 C125 71 160 90 158 119 C157 143 132 153 113 139 C96 127 102 104 122 101 C140 99 148 115 140 127" fill="none" stroke="#d6b879" stroke-width="7" stroke-linecap="round"/>
+                <path d="M140 127 C151 145 177 145 187 128 C198 109 183 90 164 91" fill="none" stroke="#d6b879" stroke-width="7" stroke-linecap="round"/>
+                <path d="M165 91 L179 79 L183 96 Z" fill="#d6b879"/>
+                <circle cx="175" cy="87" r="2.2" fill="#13251b"/>
+                <path d="M71 160 C97 181 137 181 163 160" fill="none" stroke="#d6b879" stroke-opacity=".65" stroke-width="2"/>
+                <path d="M91 52 L120 35 L149 52" fill="none" stroke="#c7a66a" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M120 28 L125 38 L115 38 Z" fill="#c7a66a"/>
+              </svg>
+            </div>
+            <div class="crest-caption">Virtus · Consilium · Opus</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-aside">OWN YOUR OUTCOME</div>
+    </section>
+
+    <section class="section" id="character">
+      <div class="shell">
+        <div class="section-heading">
+          <div><div class="eyebrow">01 / Character sheet</div><h2>Твой статус</h2></div>
+          <p>Не рейтинг твоей ценности, а снимок практики. Уровень растёт за действия, которые ты действительно контролируешь.</p>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel overview-card">
+            <div class="character-top">
+              <div>
+                <div class="character-label">Current character</div>
+                <div class="character-name" id="displayName">Наследник амбиций</div>
+                <div class="character-meta"><span id="displayHouse">Слизерин</span><span aria-hidden="true"> · </span><span id="displayMbti">тип не указан</span></div>
+              </div>
+              <div class="rank-seal"><span id="rankName">Новичок</span></div>
+            </div>
+            <div class="xp-summary">
+              <div><div class="character-label">Накопленный опыт</div><div class="xp-value"><span id="totalXp">0</span><small>XP</small></div></div>
+              <div class="character-label" id="nextRank">До следующего ранга · 100 XP</div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="globalProgress"></div></div>
+            <div class="level-caption"><span id="levelLabel">Уровень 1</span><span id="progressLabel">0 / 100 XP</span></div>
+          </article>
+          <div class="side-stats">
+            <div class="mini-stat"><span>Активные квесты</span><strong id="activeQuestCount">0</strong></div>
+            <div class="mini-stat"><span>Завершённые квесты</span><strong id="doneQuestCount">0</strong></div>
+            <div class="mini-stat"><span>Записанные действия</span><strong id="actionCount">0</strong></div>
+            <div class="mini-stat"><span>Текущий фокус</span><strong style="font-size:17px" id="focusLabel">Действие</strong></div>
+          </div>
+        </div>
+
+        <div class="section-heading" style="margin:35px 0 18px">
+          <div><div class="eyebrow">02 / Skill attributes</div><h2 style="font-size:29px">Характеристики</h2></div>
+          <p>20 XP в навыке = следующий уровень. Некоторые характеристики стоит поддерживать, а не бесконечно усиливать.</p>
+        </div>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="quests">
+      <div class="shell">
+        <div class="section-heading">
+          <div><div class="eyebrow">03 / Field operations</div><h2>Квесты и действия</h2></div>
+          <p>Большая цель становится полезной, когда у неё есть следующий физический шаг. Один главный квест, несколько побочных — и никакой обязанности быть продуктивным каждый день.</p>
+        </div>
+        <div class="workspace">
+          <div class="panel form-panel">
+            <div class="panel-title"><h3>Новый квест</h3><span>Set an objective</span></div>
+            <form id="questForm">
+              <div class="field"><label for="questTitle">Какой результат нужен?</label><input id="questTitle" maxlength="90" required placeholder="Например: получить первый оплаченный заказ"></div>
+              <div class="field"><label for="questBenefit">Зачем это важно? (необязательно)</label><input id="questBenefit" maxlength="140" placeholder="Какую возможность или ресурс это даст"></div>
+              <div class="field"><label for="questNext">Следующий конкретный шаг</label><textarea id="questNext" maxlength="300" required placeholder="Одно действие, которое можно физически выполнить"></textarea></div>
+              <button class="button button-primary form-submit" type="submit">Добавить квест <span aria-hidden="true">＋</span></button>
+            </form>
+          </div>
+          <div class="panel form-panel">
+            <div class="panel-title"><h3>Журнал действий</h3><span>Earn your XP</span></div>
+            <form id="actionForm">
+              <div class="field"><label for="actionType">Что ты сделал(а)?</label>
+                <select id="actionType">
+                  <option value="external">Совершил(а) внешний шаг · +5 XP</option>
+                  <option value="deliverable">Подготовил(а) предъявляемый результат · +3 XP</option>
+                  <option value="value">Зафиксировал(а) цену, оплату или договорённость · +3 XP</option>
+                  <option value="prune">Закрыл(а) низкоценную ветку · +2 XP</option>
+                  <option value="micro">Сделал(а) минимальный реальный шаг · +1 XP</option>
+                </select>
+              </div>
+              <div class="field"><label for="actionNote">Какое именно действие?</label><textarea id="actionNote" maxlength="220" required placeholder="Коротко опиши, что произошло. Фиксируем действие, не обещанный результат."></textarea></div>
+              <div class="field-hint">Чужой отказ, молчание или решение не отнимают XP. Исследование без последующего решения и действия опыта не даёт.</div>
+              <button class="button button-secondary form-submit" type="submit">Зафиксировать действие <span aria-hidden="true">✦</span></button>
+            </form>
+          </div>
+        </div>
+
+        <div class="workspace" style="margin-top:18px">
+          <div class="panel form-panel">
+            <div class="panel-title"><h3>Текущие квесты</h3><span id="questCounter">0 active</span></div>
+            <div class="quest-list" id="questList"><div class="empty-state">Пока нет активных квестов. Первый шаг можно создать выше.</div></div>
+          </div>
+          <div class="panel form-panel">
+            <div class="panel-title"><h3>Последние действия</h3><span>Activity ledger</span></div>
+            <div class="ledger" id="ledger"><div class="empty-state">История пока пуста. Записывай реальные действия — даже небольшие.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="codex">
+      <div class="shell">
+        <div class="section-heading">
+          <div><div class="eyebrow">04 / The code</div><h2>Кодекс амбиций</h2></div>
+          <p>Система должна помогать двигаться в реальном мире, а не создавать ещё одну витрину продуктивности.</p>
+        </div>
+        <div class="codex-grid">
+          <article class="codex-card"><div class="number">I</div><h3>Действие важнее намерения</h3><p>XP начисляется за то, что ты контролируешь: отправленное предложение, созданный материал, обозначенные условия, закрытую тупиковую ветку.</p></article>
+          <article class="codex-card"><div class="number">II</div><h3>Нет штрафа за реальность</h3><p>Низкая энергия, отсутствие возможностей, чужое молчание и отказ не делают тебя хуже и не обнуляют прогресс.</p></article>
+          <article class="codex-card"><div class="number">III</div><h3>Анализ служит цели</h3><p>Исследуй то, что способно изменить решение. Если ответ ничего не меняет, вернись к следующему шагу или отложи ветку.</p></article>
+          <article class="codex-card"><div class="number">IV</div><h3>Владение должно иметь смысл</h3><p>Собственный проект ценен не одним фактом собственности. Учитывай пользу, жизнеспособность, затраты и цену упущенных возможностей.</p></article>
+          <article class="codex-card"><div class="number">V</div><h3>Ресурсы ограничены</h3><p>Время, внимание, деньги и силы — бюджет. План должен соответствовать реальным ресурсам, а не воображаемой идеальной версии жизни.</p></article>
+          <article class="codex-card"><div class="number">VI</div><h3>Стратегия может меняться</h3><p>Пауза, уменьшение масштаба или отказ от неработающего квеста — допустимые решения, если изменились условия.</p></article>
+        </div>
+        <div class="callout">«Не нужно доказывать свою ценность системе. Нужно научиться создавать ценность на собственных условиях».</div>
+
+        <div class="section-heading" style="margin:42px 0 18px">
+          <div><div class="eyebrow">05 / Your data</div><h2 style="font-size:29px">Профиль и сохранение</h2></div>
+          <p>Персонаж можно менять. MBTI — необязательная подпись, а не диагноз и не ограничение возможностей.</p>
+        </div>
+        <div class="workspace">
+          <div class="panel form-panel">
+            <div class="panel-title"><h3>Настроить персонажа</h3><span>Make it yours</span></div>
+            <form id="profileForm">
+              <div class="field"><label for="profileName">Имя персонажа / псевдоним</label><input id="profileName" maxlength="40" placeholder="Как к тебе обращаться"></div>
+              <div class="form-row">
+                <div class="field"><label for="profileHouse">Факультет</label><select id="profileHouse"><option value="Slytherin">Слизерин</option><option value="Ravenclaw">Когтевран</option><option value="Gryffindor">Гриффиндор</option><option value="Hufflepuff">Пуффендуй</option></select></div>
+                <div class="field"><label for="profileMbti">MBTI · необязательно</label><input id="profileMbti" maxlength="4" placeholder="INTJ"></div>
+              </div>
+              <div class="field"><label for="profileMotto">Личный принцип · необязательно</label><input id="profileMotto" maxlength="100" placeholder="Например: Создавать, а не ждать"></div>
+              <button class="button button-primary form-submit" type="submit">Сохранить профиль</button>
+              <div class="field-hint">Демо-референс проекта: Слизерин × Когтевран · INTJ. Это пример автора, не обязательная конфигурация.</div>
+            </form>
+          </div>
+          <div class="panel form-panel">
+            <div class="panel-title"><h3>Твои данные</h3><span>Private by default</span></div>
+            <div class="privacy-note"><span aria-hidden="true">◈</span><div><strong>Локальное хранение.</strong> Квесты, профиль и XP сохраняются только в localStorage этого браузера. Сайт не отправляет их на сервер и не создаёт аккаунт. Очистка данных браузера может удалить прогресс — сделай экспортную копию.</div></div>
+            <div class="profile-tools">
+              <button class="tiny-button" id="exportButton" type="button">Экспорт JSON ↓</button>
+              <label class="file-label">Импорт JSON ↑<input type="file" id="importFile" accept=".json,application/json"></label>
+              <button class="tiny-button danger" id="resetButton" type="button">Сбросить прогресс</button>
+            </div>
+            <p class="field-hint" style="margin-top:14px">Экспорт переносит состояние персонажа и историю. Не публикуй файл экспорта, если добавляешь в него личные заметки.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="winter">
+      <div class="shell">
+        <div class="panel form-panel" style="display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap">
+          <div>
+            <div class="eyebrow">Seasonal chamber · Coming soon</div>
+            <h2 style="font-family:var(--serif);font-weight:400;font-size:29px;margin:9px 0 5px">Зимняя гостиная</h2>
+            <p style="font-size:11px;color:var(--muted);margin:0;max-width:560px">Отдельная рождественская история в слизеринской эстетике. Здесь будет сезонный переход из основного кабинета — без смешивания квестов и праздничного настроения.</p>
+          </div>
+          <div style="font-family:var(--serif);color:var(--gold);font-size:35px" aria-hidden="true">✦ ❄ ✦</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <div><div class="footer-brand">THE AMBITION LEDGER</div><div style="margin-top:6px">A personal development system · Independent fan-inspired project</div></div>
+      <div>Made for ambition with a plan. © 2026</div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const STORAGE_KEY = "ambition-ledger-v1";
+      const XP_PER_SKILL_LEVEL = 20;
+      const RANKS = [
+        { min: 0, name: "Новичок" },
+        { min: 100, name: "Инициат" },
+        { min: 300, name: "Стратег" },
+        { min: 600, name: "Архитектор" },
+        { min: 1000, name: "Хранитель" },
+        { min: 1600, name: "Легенда" }
+      ];
+      const HOUSE_NAMES = { Slytherin: "Слизерин", Ravenclaw: "Когтевран", Gryffindor: "Гриффиндор", Hufflepuff: "Пуффендуй" };
+      const SKILL_META = [
+        { id: "execution", name: "Исполнение", icon: "↗", desc: "Перевод намерений в реальные шаги", focus: true },
+        { id: "value", name: "Захват ценности", icon: "◇", desc: "Деньги, условия, договорённости", focus: true },
+        { id: "completion", name: "Завершение", icon: "✓", desc: "Результат, который можно предъявить", focus: true },
+        { id: "resources", name: "Управление ресурсами", icon: "⌁", desc: "Выбор при ограниченных силах и времени", focus: true },
+        { id: "strategy", name: "Стратегия", icon: "♜", desc: "Выбор направления и следующего рычага", focus: false },
+        { id: "analysis", name: "Анализ", icon: "⌕", desc: "Понимание систем и проверка предпосылок", focus: false }
+      ];
+      const ACTIONS = {
+        external: { xp: 5, skill: "execution", label: "Внешний шаг" },
+        deliverable: { xp: 3, skill: "completion", label: "Предъявляемый результат" },
+        value: { xp: 3, skill: "value", label: "Фиксация ценности" },
+        prune: { xp: 2, skill: "resources", label: "Закрытие низкоценной ветки" },
+        micro: { xp: 1, skill: "execution", label: "Минимальный шаг" }
+      };
+      function defaultState() {
+        return {
+          version: 1,
+          profile: { name: "", house: "Slytherin", mbti: "", motto: "" },
+          skills: { execution: 0, value: 0, completion: 0, resources: 0, strategy: 0, analysis: 0 },
+          quests: [],
+          history: [],
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+      }
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const base = defaultState();
+          return {
+            ...base,
+            ...parsed,
+            profile: { ...base.profile, ...(parsed.profile || {}) },
+            skills: { ...base.skills, ...(parsed.skills || {}) },
+            quests: Array.isArray(parsed.quests) ? parsed.quests : [],
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          };
+        } catch (error) {
+          console.warn("Could not load saved data", error);
+          return defaultState();
+        }
+      }
+      let state = loadState();
+      let toastTimer = null;
+      const $ = (id) => document.getElementById(id);
+      function escapeHtml(value) {
+        return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char];
+        });
+      }
+      function totalXp() {
+        return Object.values(state.skills).reduce((sum, value) => sum + Math.max(0, Number(value) || 0), 0);
+      }
+      function rankFor(xp) {
+        let current = RANKS[0];
+        let next = RANKS[1];
+        for (let i = 0; i < RANKS.length; i++) {
+          if (xp >= RANKS[i].min) current = RANKS[i];
+          if (xp < RANKS[i].min) { next = RANKS[i]; break; }
+          next = null;
+        }
+        return { current: current, next: next };
+      }
+      function saveState() {
+        state.updatedAt = new Date().toISOString();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          render();
+        } catch (error) {
+          showToast("Не удалось сохранить данные в браузере. Сделай экспорт и освободи место.");
+          console.error(error);
+        }
+      }
+      function showToast(message) {
+        const el = $("toast");
+        el.textContent = message;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+      }
+      function formatDate(value) {
+        try {
+          return new Intl.DateTimeFormat("ru-RU", { day: "2-digit", month: "short" }).format(new Date(value));
+        } catch (_) { return ""; }
+      }
+      function renderSkills() {
+        $("skillsGrid").innerHTML = SKILL_META.map(function (skill) {
+          const xp = Number(state.skills[skill.id]) || 0;
+          const level = Math.floor(xp / XP_PER_SKILL_LEVEL) + 1;
+          const progress = xp % XP_PER_SKILL_LEVEL;
+          return '<article class="skill-card ' + (skill.focus ? "" : "protected") + '">' +
+            '<div class="skill-head"><span class="skill-icon">' + skill.icon + '</span><span class="skill-level">LVL ' + level + '</span></div>' +
+            '<h3>' + skill.name + '</h3><p>' + skill.desc + '</p>' +
+            '<div class="skill-foot"><span>' + xp + ' XP</span><span>' + (skill.focus ? "В фокусе" : "Поддерживать") + '</span></div>' +
+            '<div class="skill-bar"><span style="width:' + (progress / XP_PER_SKILL_LEVEL * 100) + '%"></span></div></article>';
+        }).join("");
+      }
+      function renderQuests() {
+        const active = state.quests.filter(q => !q.done);
+        const done = state.quests.filter(q => q.done);
+        $("activeQuestCount").textContent = String(active.length);
+        $("doneQuestCount").textContent = String(done.length);
+        $("questCounter").textContent = active.length + " active";
+        if (!state.quests.length) {
+          $("questList").innerHTML = '<div class="empty-state">Пока нет активных квестов. Первый шаг можно создать выше.</div>';
+          return;
+        }
+        $("questList").innerHTML = state.quests.slice().sort((a,b) => Number(a.done) - Number(b.done)).map(function (quest) {
+          return '<article class="quest-item ' + (quest.done ? "done" : "") + '">' +
+            '<div class="quest-top"><span class="quest-tag">' + (quest.done ? "Завершён" : "Активный квест") + ' · ' + formatDate(quest.createdAt) + '</span>' +
+            '<span class="quest-tag">' + (quest.done ? "+5 XP" : "В процессе") + '</span></div>' +
+            '<div class="quest-name">' + escapeHtml(quest.title) + '</div>' +
+            (quest.benefit ? '<p class="quest-next">' + escapeHtml(quest.benefit) + '</p>' : "") +
+            '<p class="quest-next"><strong>Следующий шаг:</strong> ' + escapeHtml(quest.next) + '</p>' +
+            '<div class="quest-actions">' +
+            (!quest.done ? '<button class="tiny-button" data-complete="' + quest.id + '" type="button">Завершить · +5 XP</button>' : "") +
+            '<button class="tiny-button danger" data-delete-quest="' + quest.id + '" type="button">Удалить</button></div></article>';
+        }).join("");
+      }
+      function renderLedger() {
+        $("actionCount").textContent = String(state.history.length);
+        if (!state.history.length) {
+          $("ledger").innerHTML = '<div class="empty-state">История пока пуста. Записывай реальные действия — даже небольшие.</div>';
+          return;
+        }
+        $("ledger").innerHTML = state.history.slice(0, 8).map(function (entry) {
+          return '<div class="ledger-row"><div><div class="ledger-title">' + escapeHtml(entry.note) + '</div><span class="ledger-meta">' + escapeHtml(entry.label) + ' · ' + formatDate(entry.date) + '</span></div><span class="ledger-xp">+' + entry.xp + ' XP</span></div>';
+        }).join("");
+      }
+      function render() {
+        const xp = totalXp();
+        const rank = rankFor(xp);
+        const currentRankMin = rank.current.min;
+        const nextMin = rank.next ? rank.next.min : rank.current.min + 500;
+        const progress = rank.next ? (xp - currentRankMin) / (nextMin - currentRankMin) * 100 : 100;
+        $("displayName").textContent = state.profile.name.trim() || "Наследник амбиций";
+        $("displayHouse").textContent = HOUSE_NAMES[state.profile.house] || "Слизерин";
+        $("displayMbti").textContent = state.profile.mbti ? state.profile.mbti.toUpperCase() : "тип не указан";
+        $("rankName").textContent = rank.current.name;
+        $("totalXp").textContent = String(xp);
+        $("nextRank").textContent = rank.next ? "До ранга «" + rank.next.name + "» · " + (nextMin - xp) + " XP" : "Высший ранг достигнут";
+        $("globalProgress").style.width = Math.max(0, Math.min(100, progress)) + "%";
+        $("levelLabel").textContent = "Уровень " + (Math.floor(xp / 100) + 1);
+        $("progressLabel").textContent = rank.next ? (xp - currentRankMin) + " / " + (nextMin - currentRankMin) + " XP" : "MAX";
+        $("focusLabel").textContent = xp === 0 ? "Старт" : "Действие";
+        $("profileName").value = state.profile.name || "";
+        $("profileHouse").value = state.profile.house || "Slytherin";
+        $("profileMbti").value = state.profile.mbti || "";
+        $("profileMotto").value = state.profile.motto || "";
+        renderSkills();
+        renderQuests();
+        renderLedger();
+      }
+      function awardXp(skillId, amount, note, label) {
+        state.skills[skillId] = (Number(state.skills[skillId]) || 0) + amount;
+        state.history.unshift({ id: String(Date.now()) + Math.random().toString(36).slice(2,7), note: note, label: label, xp: amount, skill: skillId, date: new Date().toISOString() });
+        state.history = state.history.slice(0, 100);
+      }
+      $("profileForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        state.profile = {
+          name: $("profileName").value.trim(),
+          house: $("profileHouse").value,
+          mbti: $("profileMbti").value.trim().toUpperCase().replace(/[^A-Z]/g, "").slice(0,4),
+          motto: $("profileMotto").value.trim()
+        };
+        saveState();
+        showToast("Профиль сохранён.");
+      });
+      $("questForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const title = $("questTitle").value.trim();
+        const next = $("questNext").value.trim();
+        if (!title || !next) return;
+        state.quests.unshift({
+          id: String(Date.now()) + Math.random().toString(36).slice(2,6),
+          title: title,
+          benefit: $("questBenefit").value.trim(),
+          next: next,
+          done: false,
+          createdAt: new Date().toISOString()
+        });
+        $("questForm").reset();
+        saveState();
+        showToast("Квест добавлен. Следующий шаг уже определён.");
+      });
+      $("actionForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        const note = $("actionNote").value.trim();
+        if (!note) return;
+        const action = ACTIONS[$("actionType").value];
+        awardXp(action.skill, action.xp, note, action.label);
+        $("actionForm").reset();
+        saveState();
+        showToast("+" + action.xp + " XP. Действие записано.");
+      });
+      $("questList").addEventListener("click", function (event) {
+        const completeButton = event.target.closest("[data-complete]");
+        const deleteButton = event.target.closest("[data-delete-quest]");
+        if (completeButton) {
+          const quest = state.quests.find(q => q.id === completeButton.getAttribute("data-complete"));
+          if (quest && !quest.done) {
+            quest.done = true;
+            quest.completedAt = new Date().toISOString();
+            awardXp("completion", 5, "Завершён квест: " + quest.title, "Завершение квеста");
+            saveState();
+            showToast("Квест завершён. +5 XP к завершению.");
+          }
+        }
+        if (deleteButton) {
+          const id = deleteButton.getAttribute("data-delete-quest");
+          state.quests = state.quests.filter(q => q.id !== id);
+          saveState();
+          showToast("Квест удалён.");
+        }
+      });
+      $("exportButton").addEventListener("click", function () {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "ambition-ledger-backup.json";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        showToast("Экспорт подготовлен.");
+      });
+      $("importFile").addEventListener("change", function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || typeof parsed !== "object" || !parsed.profile || !parsed.skills || !Array.isArray(parsed.quests) || !Array.isArray(parsed.history)) {
+              throw new Error("Invalid backup format");
+            }
+            const base = defaultState();
+            state = {
+              ...base,
+              ...parsed,
+              profile: { ...base.profile, ...parsed.profile },
+              skills: { ...base.skills, ...parsed.skills }
+            };
+            saveState();
+            showToast("Данные импортированы.");
+          } catch (error) {
+            showToast("Файл не похож на резервную копию Ambition Ledger.");
+            console.error(error);
+          }
+          event.target.value = "";
+        };
+        reader.readAsText(file);
+      });
+      $("resetButton").addEventListener("click", function () {
+        if (!window.confirm("Удалить профиль, квесты, историю и весь локальный прогресс? Сначала сделай экспорт, если хочешь сохранить данные.")) return;
+        state = defaultState();
+        saveState();
+        showToast("Локальный прогресс сброшен.");
+      });
+      $("menuButton").addEventListener("click", function () {
+        const nav = $("mainNav");
+        const open = nav.classList.toggle("open");
+        $("menuButton").setAttribute("aria-expanded", String(open));
+      });
+      $("mainNav").addEventListener("click", function (event) {
+        if (event.target.closest("a")) {
+          $("mainNav").classList.remove("open");
+          $("menuButton").setAttribute("aria-expanded", "false");
+        }
+      });
+      $("winterLink").addEventListener("click", function (event) {
+        event.preventDefault();
+        document.getElementById("winter").scrollIntoView({ behavior: "smooth" });
+        showToast("Зимняя гостиная появится отдельным сезонным обновлением.");
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>
