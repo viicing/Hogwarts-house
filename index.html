@@ -422,9 +422,10 @@
             <form id="profileForm">
               <div class="field"><label for="profileName">Имя персонажа / псевдоним</label><input id="profileName" maxlength="40" placeholder="Как к тебе обращаться"></div>
               <div class="form-row">
-                <div class="field"><label for="profileHouse">Факультет</label><select id="profileHouse"><option value="Slytherin">Слизерин</option><option value="Ravenclaw">Когтевран</option><option value="Gryffindor">Гриффиндор</option><option value="Hufflepuff">Пуффендуй</option></select></div>
-                <div class="field"><label for="profileMbti">MBTI · необязательно</label><input id="profileMbti" maxlength="4" placeholder="INTJ"></div>
+                <div class="field"><label for="profileHouse">Основной факультет</label><select id="profileHouse"><option value="Slytherin">Слизерин</option><option value="Ravenclaw">Когтевран</option><option value="Gryffindor">Гриффиндор</option><option value="Hufflepuff">Пуффендуй</option></select></div>
+                <div class="field"><label for="profileSecondary">Вторичный · необязательно</label><select id="profileSecondary"><option value="">Не указывать</option><option value="Slytherin">Слизерин</option><option value="Ravenclaw">Когтевран</option><option value="Gryffindor">Гриффиндор</option><option value="Hufflepuff">Пуффендуй</option></select></div>
               </div>
+              <div class="field"><label for="profileMbti">MBTI · необязательно</label><input id="profileMbti" maxlength="4" placeholder="INTJ"></div>
               <div class="field"><label for="profileMotto">Личный принцип · необязательно</label><input id="profileMotto" maxlength="100" placeholder="Например: Создавать, а не ждать"></div>
               <button class="button button-primary form-submit" type="submit">Сохранить профиль</button>
               <div class="field-hint">Демо-референс проекта: Слизерин × Когтевран · INTJ. Это пример автора, не обязательная конфигурация.</div>
@@ -498,7 +499,7 @@
       function defaultState() {
         return {
           version: 1,
-          profile: { name: "", house: "Slytherin", mbti: "", motto: "" },
+          profile: { name: "", house: "Slytherin", secondaryHouse: "", mbti: "", motto: "" },
           skills: { execution: 0, value: 0, completion: 0, resources: 0, strategy: 0, analysis: 0 },
           quests: [],
           history: [],
@@ -574,10 +575,10 @@
           const level = Math.floor(xp / XP_PER_SKILL_LEVEL) + 1;
           const progress = xp % XP_PER_SKILL_LEVEL;
           return '<article class="skill-card ' + (skill.focus ? "" : "protected") + '">' +
-            '<div class="skill-head"><span class="skill-icon">' + skill.icon + '</span><span class="skill-level">LVL ' + level + '</span></div>' +
+            '<div class="skill-head"><span class="skill-icon">' + skill.icon + '</span><span class="skill-level">' + (skill.focus ? "LVL " + level : "ОСНОВА") + '</span></div>' +
             '<h3>' + skill.name + '</h3><p>' + skill.desc + '</p>' +
-            '<div class="skill-foot"><span>' + xp + ' XP</span><span>' + (skill.focus ? "В фокусе" : "Поддерживать") + '</span></div>' +
-            '<div class="skill-bar"><span style="width:' + (progress / XP_PER_SKILL_LEVEL * 100) + '%"></span></div></article>';
+            '<div class="skill-foot"><span>' + (skill.focus ? xp + " XP" : "Не фармится") + '</span><span>' + (skill.focus ? "В фокусе" : "Поддерживать") + '</span></div>' +
+            (skill.focus ? '<div class="skill-bar"><span style="width:' + (progress / XP_PER_SKILL_LEVEL * 100) + '%"></span></div>' : '') + '</article>';
         }).join("");
       }
       function renderQuests() {
@@ -619,7 +620,7 @@
         const nextMin = rank.next ? rank.next.min : rank.current.min + 500;
         const progress = rank.next ? (xp - currentRankMin) / (nextMin - currentRankMin) * 100 : 100;
         $("displayName").textContent = state.profile.name.trim() || "Наследник амбиций";
-        $("displayHouse").textContent = HOUSE_NAMES[state.profile.house] || "Слизерин";
+        $("displayHouse").textContent = (HOUSE_NAMES[state.profile.house] || "Слизерин") + (state.profile.secondaryHouse && state.profile.secondaryHouse !== state.profile.house ? " × " + HOUSE_NAMES[state.profile.secondaryHouse] : "");
         $("displayMbti").textContent = state.profile.mbti ? state.profile.mbti.toUpperCase() : "тип не указан";
         $("rankName").textContent = rank.current.name;
         $("totalXp").textContent = String(xp);
@@ -630,6 +631,7 @@
         $("focusLabel").textContent = xp === 0 ? "Старт" : "Действие";
         $("profileName").value = state.profile.name || "";
         $("profileHouse").value = state.profile.house || "Slytherin";
+        $("profileSecondary").value = state.profile.secondaryHouse || "";
         $("profileMbti").value = state.profile.mbti || "";
         $("profileMotto").value = state.profile.motto || "";
         renderSkills();
@@ -646,6 +648,7 @@
         state.profile = {
           name: $("profileName").value.trim(),
           house: $("profileHouse").value,
+          secondaryHouse: $("profileSecondary").value,
           mbti: $("profileMbti").value.trim().toUpperCase().replace(/[^A-Z]/g, "").slice(0,4),
           motto: $("profileMotto").value.trim()
         };
