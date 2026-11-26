@@ -599,8 +599,8 @@
             (quest.benefit ? '<p class="quest-next">' + escapeHtml(quest.benefit) + '</p>' : "") +
             '<p class="quest-next"><strong>Следующий шаг:</strong> ' + escapeHtml(quest.next) + '</p>' +
             '<div class="quest-actions">' +
-            (!quest.done ? '<button class="tiny-button" data-complete="' + quest.id + '" type="button">Завершить · +5 XP</button>' : "") +
-            '<button class="tiny-button danger" data-delete-quest="' + quest.id + '" type="button">Удалить</button></div></article>';
+            (!quest.done ? '<button class="tiny-button" data-complete="' + escapeHtml(quest.id) + '" type="button">Завершить · +5 XP</button>' : "") +
+            '<button class="tiny-button danger" data-delete-quest="' + escapeHtml(quest.id) + '" type="button">Удалить</button></div></article>';
         }).join("");
       }
       function renderLedger() {
